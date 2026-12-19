@@ -207,3 +207,14 @@ To update: edit, `git commit` and `git push`; Pages republishes automatically.
 ## License
 
 MIT: free to use for study. No warranty of any kind.
+
+## Developer contact
+
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=flat&logo=whatsapp&logoColor=white)](https://wa.me/5531999791000)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/nanndocruz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:fernandocruzreis@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/Dimueno)
+
+---
+
+© 2026 Fernando Cruz · [GitHub](https://github.com/Dimueno)
