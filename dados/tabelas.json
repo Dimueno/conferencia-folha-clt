@@ -1,0 +1,35 @@
+{
+  "vigencia": {
+    "ano": 2026,
+    "observacao": "INSS: Portaria Interministerial MPS/MF nº 13/2026. IRRF: Lei 9.250/1995 com Lei 15.270/2025. Conferido em 18/12/2026."
+  },
+  "inss": {
+    "faixas": [
+      { "ate": 1621.0, "aliquota": 7.5 },
+      { "ate": 2902.84, "aliquota": 9 },
+      { "ate": 4354.27, "aliquota": 12 },
+      { "ate": 8475.55, "aliquota": 14 }
+    ]
+  },
+  "irrf": {
+    "faixas": [
+      { "ate": 2428.8, "aliquota": 0, "deducao": 0 },
+      { "ate": 2826.65, "aliquota": 7.5, "deducao": 182.16 },
+      { "ate": 3751.05, "aliquota": 15, "deducao": 394.16 },
+      { "ate": 4664.68, "aliquota": 22.5, "deducao": 675.49 },
+      { "ate": null, "aliquota": 27.5, "deducao": 908.73 }
+    ],
+    "valorPorDependente": 189.59,
+    "descontoSimplificado": 607.2,
+    "redutor": {
+      "limiteIsencao": 5000,
+      "reducaoMaxima": 312.89,
+      "limiteSuperior": 7350,
+      "constante": 978.62,
+      "coeficiente": 0.133145
+    }
+  },
+  "fgts": { "aliquota": 8 },
+  "horasExtras": { "divisor": 220, "adicional50": 50, "adicional100": 100 },
+  "atualizacao": { "url": "dados/tabelas.json" }
+}

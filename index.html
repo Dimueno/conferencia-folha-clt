@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conferência de Folha de Pagamento (CLT)</title>
+  <script>
+    // Aplica o tema salvo (ou o do sistema) antes de desenhar a página, para não piscar.
+    (function () {
+      var salvo = null;
+      try { salvo = localStorage.getItem("folha-clt:tema"); } catch (e) {}
+      var escuro = salvo ? salvo === "escuro" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (escuro) document.documentElement.classList.add("escuro");
+    })();
+  </script>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- cabeçalho fixo: título à esquerda; à direita, botões e, logo abaixo, a situação das tabelas -->
+  <header class="topo">
+    <h1>Conferência de Folha de Pagamento (CLT)</h1>
+    <div class="topo-direita">
+      <div class="topo-acoes">
+        <button type="button" id="btn-atualizar" class="topo-btn" title="Buscar as tabelas mais recentes">Atualizar tabelas</button>
+        <button type="button" id="btn-tema" class="topo-btn" aria-pressed="false" title="Alternar modo escuro"></button>
+      </div>
+      <div class="topo-info">
+        <span id="status-tabelas"></span>
+        <button type="button" id="btn-restaurar" class="topo-link" hidden>Restaurar padrão</button>
+      </div>
+      <div class="topo-info">
+        Fontes oficiais:
+        <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas" target="_blank" rel="noopener noreferrer">Receita Federal (IRRF)</a> ·
+        <a href="https://www.gov.br/previdencia" target="_blank" rel="noopener noreferrer">Previdência (INSS)</a>
+      </div>
+    </div>
+  </header>
+  <div id="toast" role="status"></div>
+
+  <!-- botão flutuante "voltar ao topo": só aparece depois que a página é rolada -->
+  <button type="button" id="voltar-topo" title="Voltar ao topo" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <main>
+    <div id="aviso-file" class="alerta" hidden>
+      Os scripts não foram carregados. Esta página precisa ser servida por HTTP (não funciona aberta
+      direto do arquivo nem em prévia estática). Na pasta do projeto rode <code>npm start</code> e acesse
+      <code>http://localhost:8080</code>.
+    </div>
+    <noscript><div class="alerta">É necessário habilitar JavaScript.</div></noscript>
+
+    <div id="pendencias" class="alerta" hidden></div>
+
+    <nav class="abas" role="tablist">
+      <button role="tab" data-aba="salario" aria-selected="true">Salário</button>
+      <button role="tab" data-aba="ferias" aria-selected="false">Férias</button>
+    </nav>
+
+    <section id="aba-salario" class="painel">
+      <form id="form-salario" class="grade" novalidate></form>
+      <button type="button" id="calc-salario" class="principal">Calcular</button>
+      <div id="res-salario" class="resultado"></div>
+    </section>
+
+    <section id="aba-ferias" class="painel" hidden>
+      <form id="form-ferias" class="grade" novalidate></form>
+      <button type="button" id="calc-ferias" class="principal">Calcular</button>
+      <div id="res-ferias" class="resultado"></div>
+    </section>
+  </main>
+
+  <!-- rodapé fixo do desenvolvedor, no mesmo modelo do sistema mediúnico -->
+  <footer class="rodape">
+    <span>© 2026 Fernando Cruz<span class="rodape-direitos"> · Todos os direitos reservados</span></span>
+    <button type="button" popovertarget="contatos">Contato</button>
+  </footer>
+  <div id="contatos" class="contatos" popover aria-labelledby="contatos-titulo">
+    <div class="contatos-cab">
+      <div><b id="contatos-titulo">Fernando Cruz</b><small>Desenvolvedor do sistema</small></div>
+      <button type="button" popovertarget="contatos" popovertargetaction="hide" aria-label="Fechar">✕</button>
+    </div>
+    <ul>
+      <li><span>WhatsApp</span><a href="https://wa.me/5531999791000" target="_blank" rel="noopener noreferrer">(31) 9 9979-1000</a></li>
+      <li><span>E-mail</span><a href="mailto:fernandocruzreis@gmail.com">fernandocruzreis@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://linkedin.com/in/nanndocruz" target="_blank" rel="noopener noreferrer">linkedin.com/in/nanndocruz</a></li>
+      <li><span>GitHub</span><a href="https://github.com/Dimueno" target="_blank" rel="noopener noreferrer">github.com/Dimueno</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/nanndocruz" target="_blank" rel="noopener noreferrer">@nanndocruz</a></li>
+    </ul>
+  </div>
+
+  <script>
+    // Se o módulo principal não rodar (file://, prévia estática...), explica o que fazer.
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        if (!document.getElementById("status-tabelas").textContent) {
+          document.getElementById("aviso-file").hidden = false;
+        }
+      }, 800);
+    });
+  </script>
+  <script type="module" src="js/interface.js"></script>
+</body>
+</html>

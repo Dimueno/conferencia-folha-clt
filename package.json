@@ -1,0 +1,11 @@
+{
+  "name": "conferencia-folha-clt",
+  "version": "1.0.0",
+  "description": "Calculadora de conferência de folha de pagamento (CLT) — projeto de estudo",
+  "type": "module",
+  "scripts": {
+    "start": "node servidor-local.mjs",
+    "test": "node --test testes/calculos.test.js"
+  },
+  "license": "MIT"
+}
