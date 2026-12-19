@@ -1,3 +1,5 @@
+[![English](https://img.shields.io/badge/Read_in-English-009C3B?style=flat)](README.en.md)
+
 # Conferência de Folha de Pagamento (CLT)
 
 Calculadora de folha de pagamento CLT feita em **HTML, CSS e JavaScript puro** (sem backend e sem
@@ -24,6 +26,17 @@ conhecimento de regra de negócio e organização de código.
 
 Campos de valor usam máscara (`R$ 0,00`), horas usam `00:00:00` e percentuais `0,00 %`.
 
+## Capturas de tela
+
+| Salário | Férias |
+|---|---|
+| ![Formulário de salário](docs/img/salario-formulario.png) | ![Formulário de férias](docs/img/ferias-formulario.png) |
+| ![Resultado do cálculo de salário, com INSS por faixa](docs/img/salario-resultado.png) | ![Resultado do cálculo de férias por período, com pensão](docs/img/ferias-resultado.png) |
+
+| Modo escuro (férias com abono) | Celular |
+|---|---|
+| ![Férias com abono no modo escuro](docs/img/ferias-escuro.png) | <img src="docs/img/celular.png" alt="Versão para celular" width="260"> |
+
 ## Como usar
 
 Como o código usa módulos ES (`import`/`export`), a página precisa ser servida por HTTP (abrir o
@@ -33,7 +46,43 @@ Como o código usa módulos ES (`import`/`export`), a página precisa ser servid
 npm start
 ```
 
-e acesse `http://localhost:8080` (servidor mínimo em Node, sem dependências).
+e acesse `http://localhost:8080` (servidor mínimo em Node, sem dependências). Publicado no GitHub Pages,
+basta abrir o endereço do site.
+
+## Manual de instruções
+
+### Calcular um salário
+1. Abra a aba **Salário**.
+2. Digite o **salário bruto**. Os campos de valor têm máscara: digite só os números e eles entram da
+   direita para a esquerda (`500000` vira `R$ 5.000,00`).
+3. Informe as **horas extras** em `hh:mm:ss` (50% e 100%). Para calcular o **DSR sobre horas extras**,
+   preencha também os dias úteis e os domingos + feriados do mês (opcional).
+4. Informe o número de **dependentes** (dedução do IRRF) e **outros descontos**, se houver.
+5. Clique em **Calcular**. O resultado mostra cada etapa: proventos, INSS faixa a faixa, a base do IRRF
+   pelos dois métodos (deduções legais ou desconto simplificado, vale o que gera menos imposto), a
+   redução da Lei 15.270/2025, o **salário líquido** e o FGTS.
+
+### Calcular férias
+1. Abra a aba **Férias** e informe o **salário**.
+2. Em **Médias para as férias**, preencha as médias de horas extras, adicionais (noturno,
+   insalubridade, periculosidade, comissões) e outras variáveis, se existirem. Elas entram na
+   remuneração de referência.
+3. Em **Divisão das férias**, escolha as **faltas injustificadas** (define se são 30, 24, 18 ou 12 dias de
+   direito) e distribua os dias em até **3 períodos**. Um período precisa ter pelo menos 14 dias, e os
+   demais, pelo menos 5. Marque **Vender 1/3** para o abono pecuniário; os dias de gozo mais os dias
+   vendidos devem somar os dias de direito.
+4. Em **Descontos**, informe dependentes, o **percentual de pensão alimentícia** (e se incide sobre o
+   bruto ou sobre bruto − INSS) e outros descontos.
+5. Clique em **Calcular**. Cada período gera um recibo com férias, 1/3, INSS, IRRF, pensão, líquido e FGTS,
+   seguido do total geral. Se a divisão for inválida, a página explica o motivo.
+
+### Recursos da página
+- **Atualizar tabelas**: busca as tabelas publicadas e mostra a data e a hora da atualização. **Restaurar
+  padrão** volta aos valores embutidos.
+- **Modo escuro**: alterna o tema e lembra a escolha no navegador.
+- **Botão de voltar ao topo**: aparece no canto inferior direito quando a tela é rolada.
+- **Contato**: no rodapé fixo, abre WhatsApp, e-mail, LinkedIn, GitHub e Instagram.
+- Funciona em computador, tablet e celular. Nada é enviado a servidores: os cálculos rodam no navegador.
 
 ## Tabelas (vigência 2026)
 
