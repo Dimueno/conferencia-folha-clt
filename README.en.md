@@ -2,6 +2,8 @@
 
 # Payroll Checker (Brazil, CLT)
 
+🌐 **Try it in the browser:** https://dimueno.github.io/conferencia-folha-clt/
+
 A Brazilian CLT payroll calculator built with **plain HTML, CSS and JavaScript** (no backend, no
 dependencies), ready to be published on GitHub Pages. The interface is in Brazilian Portuguese, because
 the rules it implements are Brazilian labor and tax law.

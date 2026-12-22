@@ -2,6 +2,8 @@
 
 # Conferência de Folha de Pagamento (CLT)
 
+🌐 **Testar no navegador:** https://dimueno.github.io/conferencia-folha-clt/
+
 Calculadora de folha de pagamento CLT feita em **HTML, CSS e JavaScript puro** (sem backend e sem
 dependências), pronta para publicar no GitHub Pages.
 
